@@ -14,7 +14,7 @@
 <body>
   <nav class="navbar navbar-expand-sm navbar-dark">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="{% url 'home' %}">Mpar Student Management System</a>
+      <a class="navbar-brand fw-semibold" href="{% url 'home' %}">Student Management System</a>
       <div class="navbar-nav ms-auto flex-row gap-3">
         <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
         <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
