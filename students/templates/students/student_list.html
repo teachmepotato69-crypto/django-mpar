@@ -1,0 +1,44 @@
+{% extends "students/base.html" %}
+{% block title %}Student Records{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-0">Student Records</h1>
+        <small class="text-muted">{{ mpar_students|length }} total</small>
+      </div>
+      <a href="{% url 'student_create' %}" class="btn btn-success">Add Student</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Student ID</th><th>Name</th><th>Age</th><th>Email</th>
+            <th>Course</th><th>Year Level</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mpar_student in mpar_students %}
+          <tr>
+            <td>{{ mpar_student.mpar_student_id }}</td>
+            <td><a href="{% url 'student_detail' mpar_student.pk %}">{{ mpar_student.mpar_name }}</a></td>
+            <td>{{ mpar_student.mpar_age }}</td>
+            <td>{{ mpar_student.mpar_email|default:"-" }}</td>
+            <td>{{ mpar_student.mpar_course }}</td>
+            <td>{{ mpar_student.mpar_year_level }}</td>
+            <td class="text-nowrap">
+              <a href="{% url 'student_update' mpar_student.pk %}" class="btn btn-warning btn-sm">Edit</a>
+              <a href="{% url 'student_delete' mpar_student.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-center text-muted">No student records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

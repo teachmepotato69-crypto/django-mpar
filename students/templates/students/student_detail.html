@@ -1,0 +1,20 @@
+{% extends "students/base.html" %}
+{% block title %}{{ mpar_student.mpar_name }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm col-lg-7 mx-auto">
+  <div class="card-body p-4">
+    <h1 class="h4">{{ mpar_student.mpar_name }}</h1>
+    <p class="text-muted">Record #{{ mpar_student.pk }}</p>
+    <dl class="row">
+      <dt class="col-sm-4 text-muted">Student ID</dt><dd class="col-sm-8">{{ mpar_student.mpar_student_id }}</dd>
+      <dt class="col-sm-4 text-muted">Age</dt><dd class="col-sm-8">{{ mpar_student.mpar_age }}</dd>
+      <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ mpar_student.mpar_email|default:"-" }}</dd>
+      <dt class="col-sm-4 text-muted">Contact</dt><dd class="col-sm-8">{{ mpar_student.mpar_contact_number|default:"-" }}</dd>
+      <dt class="col-sm-4 text-muted">Course</dt><dd class="col-sm-8">{{ mpar_student.mpar_course }}</dd>
+      <dt class="col-sm-4 text-muted">Year level</dt><dd class="col-sm-8">{{ mpar_student.mpar_year_level }}</dd>
+    </dl>
+    <a href="{% url 'student_list' %}" class="btn btn-secondary">&larr; Back to list</a>
+    <a href="{% url 'student_update' mpar_student.pk %}" class="btn btn-warning">Edit</a>
+  </div>
+</div>
+{% endblock %}
