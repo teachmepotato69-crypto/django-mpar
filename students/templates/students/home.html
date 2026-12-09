@@ -1,11 +1,32 @@
 {% extends "students/base.html" %}
+{% block title %}MPAR Management Dashboard{% endblock %}
 {% block content %}
-<div class="card shadow-sm">
+<div class="card shadow-sm mb-4">
   <div class="card-body p-4">
-    <h1 class="h3">Welcome to the MPAR Student Management System!</h1>
-    <p class="text-muted">A simple Django CRUD application running on PostgreSQL.</p>
-    <a class="btn btn-success" href="{% url 'student_list' %}">View Students</a>
-    <a class="btn btn-outline-success" href="{% url 'student_create' %}">Add Student</a>
+    <h1 class="h3">Welcome to the MPAR Management System!</h1>
+    <p class="text-muted">Manage student and teacher records from one dashboard.</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body p-4">
+        <h2 class="h5">Students</h2>
+        <p class="display-6 text-success mb-3">{{ mpar_student_count }}</p>
+        <a class="btn btn-success" href="{% url 'student_list' %}">View Students</a>
+        <a class="btn btn-outline-success" href="{% url 'student_create' %}">Add Student</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body p-4">
+        <h2 class="h5">Teachers</h2>
+        <p class="display-6 text-success mb-3">{{ mpar_teacher_count }}</p>
+        <a class="btn btn-success" href="{% url 'teacher_list' %}">View Teachers</a>
+        <a class="btn btn-outline-success" href="{% url 'teacher_create' %}">Add Teacher</a>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

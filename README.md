@@ -67,3 +67,11 @@ python manage.py seed_students
 python manage.py createsuperuser
 ```
 Never commit the database URL to GitHub.
+
+## Teacher management
+- Teacher dashboard and records: http://127.0.0.1:8000/students/teachers/
+- Add teacher: http://127.0.0.1:8000/students/teachers/create/
+- Seed sample teachers:
+```powershell
+python manage.py seed_teachers
+```

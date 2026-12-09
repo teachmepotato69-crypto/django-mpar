@@ -1,0 +1,40 @@
+{% extends "students/base.html" %}
+{% block title %}Teacher Records{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-0">Teacher Records</h1>
+        <small class="text-muted">{{ mpar_teachers|length }} total</small>
+      </div>
+      <a href="{% url 'teacher_create' %}" class="btn btn-success">Add Teacher</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle mb-0">
+        <thead class="table-dark">
+          <tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Specialization</th><th>Status</th><th>Email</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for mpar_teacher in mpar_teachers %}
+          <tr>
+            <td>{{ mpar_teacher.mpar_teacher_id }}</td>
+            <td><a href="{% url 'teacher_detail' mpar_teacher.pk %}">{{ mpar_teacher.mpar_name }}</a></td>
+            <td>{{ mpar_teacher.mpar_department }}</td>
+            <td>{{ mpar_teacher.mpar_specialization }}</td>
+            <td><span class="badge {% if mpar_teacher.mpar_status == 'Active' %}text-bg-success{% elif mpar_teacher.mpar_status == 'On Leave' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ mpar_teacher.mpar_status }}</span></td>
+            <td>{{ mpar_teacher.mpar_email|default:"-" }}</td>
+            <td class="text-nowrap">
+              <a href="{% url 'teacher_update' mpar_teacher.pk %}" class="btn btn-warning btn-sm">Edit</a>
+              <a href="{% url 'teacher_delete' mpar_teacher.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-center text-muted">No teacher records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
