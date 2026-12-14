@@ -25,7 +25,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "students",  # our registered application
+    "student.apps.StudentConfig",  # student records and pages
+    "teacher.apps.TeacherConfig",  # teacher records and pages
     "crispy_forms",
     "crispy_bootstrap5",
 ]

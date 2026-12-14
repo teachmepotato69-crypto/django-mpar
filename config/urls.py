@@ -5,5 +5,6 @@ from django.views.generic import RedirectView
 urlpatterns = [
     path("", RedirectView.as_view(url="/students/", permanent=False)),
     path("admin/", admin.site.urls),
-    path("students/", include("students.urls")),
+    path("students/", include("student.urls")),
+    path("students/", include("teacher.urls")),
 ]
