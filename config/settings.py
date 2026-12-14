@@ -1,4 +1,3 @@
-"""Project settings for the Student Management System (Module 7)."""
 import os
 from pathlib import Path
 
