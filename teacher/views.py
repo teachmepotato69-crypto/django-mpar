@@ -31,7 +31,6 @@ def teacher_create(request):
         {"mpar_form": mpar_form, "mpar_title": "Add Teacher"},
     )
 
-
 def teacher_update(request, mpar_pk):
     mpar_teacher = get_object_or_404(Teacher, pk=mpar_pk)
     if request.method == "POST":
